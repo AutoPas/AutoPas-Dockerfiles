@@ -10,6 +10,18 @@ You can build AutoPas without installing any dependencies simply by using the ge
 
 The generated images are used by Jenkins to test the AutoPas library.
 
+### base
+This file builds `autopas/build-base`, which the archer, clang, code-coverage, doxygen, and gcc images build on. It is based on Ubuntu 24.04 and contains:
+* build-essential (gcc, g++, make)
+* ccache
+* cmake
+* ninja
+* git, gdb, vim, wget, ssh, gnupg, and ca-certificates
+* python3-dev and python3-pip
+* the Python packages of AutoPas' python-based tuning random forest model: numpy, scipy, pandas, scikit-learn, joblib, threadpoolctl, python-dateutil, and six
+* the AutoPas dependencies Eigen3, yaml-cpp, and spdlog, so that their bundled versions are not needed
+* libsqlite3-dev (for AutoPas' `tuningLogToSQL` tool)
+
 ### archer
 This file is used to check OpenMP data races. It uses the [archer data race detection tool](https://github.com/llvm/llvm-project/tree/master/openmp/tools/archer/). The file includes:
 * make
