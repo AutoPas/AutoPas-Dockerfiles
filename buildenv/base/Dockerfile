@@ -25,8 +25,6 @@ RUN true \
         libeigen3-dev \
         libyaml-cpp-dev \
         libspdlog-dev \
-# needed for bundled antlr4 (rule based tuning parser engine)
-        uuid-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Python packages of AutoPas' python-based tuning random forest model and its tests. Keep these in sync with
