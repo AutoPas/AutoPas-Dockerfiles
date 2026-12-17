@@ -20,6 +20,7 @@ RUN true \
         vim \
         wget \
         python3-dev \
+        python3-pip \
 # install AutoPas dependencies so we don't rely on bundled versions
         libeigen3-dev \
         libyaml-cpp-dev \
@@ -27,6 +28,19 @@ RUN true \
 # needed for bundled antlr4 (rule based tuning parser engine)
         uuid-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Python packages of AutoPas' python-based tuning random forest model and its tests. Keep these in sync with
+# src/autopas/tuning/tuningStrategy/pythonBasedTuning/randomForest/requirements.txt in AutoPas.
+# --break-system-packages: this image has no other Python users, so a venv is unnecessary.
+RUN pip install --break-system-packages --no-cache-dir \
+        joblib==1.5.3 \
+        numpy==2.4.2 \
+        pandas==3.0.0 \
+        python-dateutil==2.9.0.post0 \
+        scikit-learn==1.8.0 \
+        scipy==1.17.0 \
+        six==1.17.0 \
+        threadpoolctl==3.6.0
 
 # If we need a newer version of cmake 
 # RUN wget \
